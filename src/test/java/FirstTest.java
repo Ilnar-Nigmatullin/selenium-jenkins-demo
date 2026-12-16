@@ -19,6 +19,7 @@ public class FirstTest {
         options.addArguments("--headless=new");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-gpu");
 
         File linuxChromium = new File("/usr/bin/chromium");
         File linuxDriver = new File("/usr/bin/chromedriver");
@@ -30,7 +31,7 @@ public class FirstTest {
             System.setProperty("webdriver.chrome.driver", linuxDriver.getAbsolutePath());
         }
 
-        driver = new ChromeDriver();
+        driver = new ChromeDriver(options);
     }
 
     @Test
