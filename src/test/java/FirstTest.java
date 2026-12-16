@@ -1,0 +1,58 @@
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
+
+import java.io.File;
+
+public class FirstTest {
+    private WebDriver driver;
+
+    @BeforeEach
+    public void setUp() {
+        ChromeOptions options = new ChromeOptions();
+        options.addArguments("--headless=new");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
+
+        File linuxChromium = new File("/usr/bin/chromium");
+        File linuxDriver = new File("/usr/bin/chromedriver");
+
+        if (linuxChromium.exists()) {
+            options.setBinary(linuxChromium.getAbsolutePath());
+        }
+        if (linuxDriver.exists()) {
+            System.setProperty("webdriver.chrome.driver", linuxDriver.getAbsolutePath());
+        }
+
+        driver = new ChromeDriver();
+    }
+
+    @Test
+    public void checkExampleDomainTest() {
+        // 1. Открываем тестовый сайт
+        driver.get("https://www.saucedemo.com/");
+
+        // 2. Проверяем заголовок вкладки браузера
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+
+        // 3. Проверяем, что открылся каталог товаров
+        String currentUrl = driver.getCurrentUrl();
+        Assertions.assertNotNull(currentUrl);
+        Assertions.assertTrue(currentUrl.contains("inventory.html"), "Не удалось перейти в каталог после входа");
+    }
+
+    @AfterEach
+    public void tearDown() {
+        if(driver != null) {
+            driver.quit();
+        }
+    }
+}
