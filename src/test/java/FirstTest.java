@@ -50,6 +50,20 @@ public class FirstTest {
         Assertions.assertTrue(currentUrl.contains("inventory.html"), "Не удалось перейти в каталог после входа");
     }
 
+    @Test
+    public void wrongPasswordTest() {
+        driver.get("https://www.saucedemo.com/");
+
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("wrong_password");
+        driver.findElement(By.id("login-button")).click();
+
+        WebElement wrongLoginOrPasswordMessage = driver.findElement(By.cssSelector("[data-test='error']"));
+        String errorText = wrongLoginOrPasswordMessage.getText();
+        Assertions.assertNotNull(errorText);
+        Assertions.assertEquals("Epic sadface: Username and password do not match any user in this service", errorText);
+    }
+
     @AfterEach
     public void tearDown() {
         if(driver != null) {
