@@ -36,6 +36,9 @@ pipeline {
 
     post {
         always {
+            allure (commandline: 'allure',
+                    includeProperties: false, jdk: '', resultPolicy: 'LEAVE_AS_IS', results: [[path: 'target/allure-results']]
+            )
             junit allowEmptyResults: true, testResults: 'target/surefire-reports/*.xml'
         }
         success {
